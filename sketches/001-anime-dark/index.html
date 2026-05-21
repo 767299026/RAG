@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>游戏攻略知识库 - 暗夜二次元</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0a0a1a',
+            card: 'rgba(255,255,255,0.06)',
+            'card-hover': 'rgba(255,255,255,0.1)',
+            accent: '#a855f7',
+            'accent-2': '#06b6d4',
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans SC', -apple-system, sans-serif;
+      background: #0a0a1a;
+      color: #e2e8f0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    /* 星空渐变背景 */
+    .bg-cosmic {
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(168,85,247,0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(6,182,212,0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(236,72,153,0.08) 0%, transparent 50%),
+        #0a0a1a;
+    }
+    /* 毛玻璃卡片 */
+    .glass {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      transition: all 0.3s ease;
+    }
+    .glass:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(168,85,247,0.3);
+      box-shadow: 0 8px 32px rgba(168,85,247,0.15);
+    }
+    /* 渐变文字 */
+    .text-gradient {
+      background: linear-gradient(135deg, #a855f7, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    /* 渐变按钮 */
+    .btn-gradient {
+      background: linear-gradient(135deg, #a855f7, #7c3aed);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 24px;
+      color: white;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(168,85,247,0.3);
+    }
+    .btn-gradient:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(168,85,247,0.5);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(168,85,247,0.4);
+      border-radius: 12px;
+      padding: 10px 24px;
+      color: #a855f7;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn-outline:hover {
+      background: rgba(168,85,247,0.1);
+      border-color: #a855f7;
+    }
+    /* Banner */
+    .banner {
+      position: relative;
+      height: 280px;
+      overflow: hidden;
+      border-radius: 0 0 24px 24px;
+    }
+    .banner-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, transparent 40%, #0a0a1a 100%),
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%236d28d9"/><stop offset="50%" style="stop-color:%237c3aed"/><stop offset="100%" style="stop-color:%230e7490"/></linearGradient></defs><rect fill="url(%23g)" width="1200" height="400"/><circle cx="200" cy="100" r="80" fill="%23ffffff10"/><circle cx="900" cy="250" r="120" fill="%23ffffff08"/><circle cx="600" cy="150" r="60" fill="%23ffffff06"/></svg>');
+      background-size: cover;
+      background-position: center;
+    }
+    /* 输入框 */
+    .input-glass {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: #e2e8f0;
+      font-size: 15px;
+      width: 100%;
+      outline: none;
+      transition: all 0.3s;
+    }
+    .input-glass:focus {
+      border-color: #a855f7;
+      box-shadow: 0 0 0 3px rgba(168,85,247,0.15);
+    }
+    .input-glass::placeholder { color: rgba(255,255,255,0.3); }
+    /* 标签 */
+    .tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .tag-purple { background: rgba(168,85,247,0.2); color: #c084fc; }
+    .tag-cyan { background: rgba(6,182,212,0.2); color: #22d3ee; }
+    .tag-pink { background: rgba(236,72,153,0.2); color: #f472b6; }
+    /* 消息气泡 */
+    .msg-user {
+      background: linear-gradient(135deg, rgba(168,85,247,0.2), rgba(124,58,237,0.2));
+      border: 1px solid rgba(168,85,247,0.2);
+      border-radius: 16px 16px 4px 16px;
+    }
+    .msg-ai {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px 16px 16px 4px;
+    }
+    /* 文档列表项 */
+    .doc-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .doc-item:hover { background: rgba(255,255,255,0.05); }
+    .doc-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    /* 滚动条 */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+    /* 浮动粒子 */
+    .particle {
+      position: fixed;
+      width: 2px;
+      height: 2px;
+      background: rgba(168,85,247,0.4);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+      50% { transform: translateY(-20px) scale(1.5); opacity: 0.8; }
+    }
+    .nav-link {
+      color: rgba(255,255,255,0.5);
+      font-size: 14px;
+      font-weight: 400;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+    .nav-link:hover, .nav-link.active { color: #a855f7; }
+  </style>
+</head>
+<body class="bg-cosmic">
+  <!-- 装饰粒子 -->
+  <div class="particle" style="top:20%;left:10%;animation-delay:0s"></div>
+  <div class="particle" style="top:60%;left:85%;animation-delay:1.5s"></div>
+  <div class="particle" style="top:40%;left:50%;animation-delay:3s;background:rgba(6,182,212,0.4)"></div>
+  <div class="particle" style="top:75%;left:25%;animation-delay:4.5s"></div>
+
+  <!-- 导航栏 -->
+  <nav class="fixed top-0 left-0 right-0 z-50" style="background:rgba(10,10,26,0.8);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.05)">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg" style="background:linear-gradient(135deg,#a855f7,#06b6d4)"></div>
+        <span class="text-lg font-bold text-gradient">攻略知识库</span>
+      </div>
+      <div class="flex items-center gap-8">
+        <span class="nav-link active">首页</span>
+        <span class="nav-link">知识问答</span>
+        <span class="nav-link">文档管理</span>
+        <span class="nav-link">关于</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button class="btn-outline text-sm" style="padding:6px 16px">登录</button>
+        <button class="btn-gradient text-sm" style="padding:6px 16px">注册</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Banner -->
+  <div class="banner mt-16">
+    <div class="banner-bg"></div>
+    <div class="relative z-10 h-full flex flex-col items-center justify-center text-center px-6">
+      <h1 class="text-4xl font-bold mb-3">
+        <span class="text-gradient">AI 驱动的游戏攻略知识库</span>
+      </h1>
+      <p class="text-gray-400 text-lg mb-6 max-w-lg">上传攻略，智能问答，让每一次冒险都有答案</p>
+      <div class="flex gap-3 w-full max-w-md">
+        <input class="input-glass flex-1" placeholder="输入你的问题，如：那维莱特怎么配队？">
+        <button class="btn-gradient whitespace-nowrap">🔍 提问</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主内容区 -->
+  <main class="max-w-7xl mx-auto px-6 py-12">
+    <!-- 功能卡片 -->
+    <div class="grid grid-cols-3 gap-6 mb-16">
+      <div class="glass p-6 text-center">
+        <div class="text-3xl mb-3">📚</div>
+        <h3 class="font-semibold mb-2">智能文档解析</h3>
+        <p class="text-sm text-gray-400">支持 PDF、Markdown、TXT，自动切片向量化</p>
+      </div>
+      <div class="glass p-6 text-center">
+        <div class="text-3xl mb-3">🤖</div>
+        <h3 class="font-semibold mb-2">AI 精准问答</h3>
+        <p class="text-sm text-gray-400">基于 RAG 技术，从知识库中找到最相关的答案</p>
+      </div>
+      <div class="glass p-6 text-center">
+        <div class="text-3xl mb-3">⚡</div>
+        <h3 class="font-semibold mb-2">实时知识更新</h3>
+        <p class="text-sm text-gray-400">随时上传新攻略，知识库即时更新</p>
+      </div>
+    </div>
+
+    <!-- 对话演示区 -->
+    <div class="grid grid-cols-5 gap-6">
+      <!-- 左侧：文档列表 -->
+      <div class="col-span-2">
+        <h2 class="text-lg font-semibold mb-4">📄 已上传攻略</h2>
+        <div class="glass p-4 space-y-1">
+          <div class="doc-item">
+            <div class="doc-icon" style="background:rgba(168,85,247,0.15)">📘</div>
+            <div class="flex-1 min-w-0">
+              <div class="text-sm font-medium truncate">原神-那维莱特培养攻略</div>
+              <div class="text-xs text-gray-500">3 个切片 · 今天上传</div>
+            </div>
+            <span class="tag tag-purple">原神</span>
+          </div>
+          <div class="doc-item">
+            <div class="doc-icon" style="background:rgba(6,182,212,0.15)">📗</div>
+            <div class="flex-1 min-w-0">
+              <div class="text-sm font-medium truncate">崩铁-黄泉配队推荐</div>
+              <div class="text-xs text-gray-500">5 个切片 · 昨天上传</div>
+            </div>
+            <span class="tag tag-cyan">崩铁</span>
+          </div>
+          <div class="doc-item">
+            <div class="doc-icon" style="background:rgba(236,72,153,0.15)">📕</div>
+            <div class="flex-1 min-w-0">
+              <div class="text-sm font-medium truncate">鸣潮-今汐技能解析</div>
+              <div class="text-xs text-gray-500">4 个切片 · 2天前</div>
+            </div>
+            <span class="tag tag-pink">鸣潮</span>
+          </div>
+          <div class="doc-item">
+            <div class="doc-icon" style="background:rgba(34,197,94,0.15)">📙</div>
+            <div class="flex-1 min-w-0">
+              <div class="text-sm font-medium truncate">绝区零-简杜攻略合集</div>
+              <div class="text-xs text-gray-500">6 个切片 · 3天前</div>
+            </div>
+            <span class="tag" style="background:rgba(34,197,94,0.2);color:#4ade80">绝区零</span>
+          </div>
+        </div>
+        <!-- 上传按钮 -->
+        <button class="btn-gradient w-full mt-4" style="border-radius:12px">
+          ＋ 上传新攻略
+        </button>
+      </div>
+
+      <!-- 右侧：对话区 -->
+      <div class="col-span-3">
+        <h2 class="text-lg font-semibold mb-4">💬 智能问答</h2>
+        <div class="glass p-6" style="min-height:400px">
+          <!-- 用户消息 -->
+          <div class="msg-user p-4 mb-4 ml-16">
+            <p class="text-sm">那维莱特怎么配队？</p>
+          </div>
+          <!-- AI回答 -->
+          <div class="msg-ai p-4 mb-4 mr-16">
+            <div class="flex items-center gap-2 mb-2">
+              <div class="w-6 h-6 rounded-full" style="background:linear-gradient(135deg,#a855f7,#06b6d4)"></div>
+              <span class="text-xs text-gray-400">AI 助手</span>
+            </div>
+            <p class="text-sm leading-relaxed text-gray-300">
+              那维莱特有三种主流配队方案：
+            </p>
+            <div class="mt-3 space-y-2">
+              <div class="p-3 rounded-lg" style="background:rgba(168,85,247,0.08);border-left:3px solid #a855f7">
+                <span class="text-xs text-purple-400 font-medium">配队一：那维莱特+芙宁娜+万叶+夏洛蒂</span>
+                <p class="text-xs text-gray-400 mt-1">满命座毕业队，伤害天花板</p>
+              </div>
+              <div class="p-3 rounded-lg" style="background:rgba(6,182,212,0.08);border-left:3px solid #06b6d4">
+                <span class="text-xs text-cyan-400 font-medium">配队二：那维莱特+芙宁娜+万叶+迪奥娜</span>
+                <p class="text-xs text-gray-400 mt-1">高配推荐，生存能力强</p>
+              </div>
+              <div class="p-3 rounded-lg" style="background:rgba(236,72,153,0.08);border-left:3px solid #ec4899">
+                <span class="text-xs text-pink-400 font-medium">配队三：那维莱特+行秋+菲谢尔+班尼特</span>
+                <p class="text-xs text-gray-400 mt-1">平民四星队，性价比高</p>
+              </div>
+            </div>
+            <!-- 来源引用 -->
+            <div class="mt-4 pt-3 border-t border-white/5">
+              <span class="text-xs text-gray-500">📎 来源：</span>
+              <span class="text-xs text-purple-400">原神-那维莱特培养攻略</span>
+            </div>
+          </div>
+          <!-- 输入区 -->
+          <div class="flex gap-3 mt-4">
+            <input class="input-glass flex-1" placeholder="继续提问...">
+            <button class="btn-gradient">发送</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 统计区域 -->
+    <div class="grid grid-cols-4 gap-4 mt-12">
+      <div class="glass p-4 text-center">
+        <div class="text-2xl font-bold text-gradient">4</div>
+        <div class="text-xs text-gray-400 mt-1">攻略文档</div>
+      </div>
+      <div class="glass p-4 text-center">
+        <div class="text-2xl font-bold text-gradient">18</div>
+        <div class="text-xs text-gray-400 mt-1">知识切片</div>
+      </div>
+      <div class="glass p-4 text-center">
+        <div class="text-2xl font-bold text-gradient">156</div>
+        <div class="text-xs text-gray-400 mt-1">问答次数</div>
+      </div>
+      <div class="glass p-4 text-center">
+        <div class="text-2xl font-bold text-gradient">3</div>
+        <div class="text-xs text-gray-400 mt-1">游戏分类</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-20 py-8 text-center text-xs text-gray-600" style="border-top:1px solid rgba(255,255,255,0.05)">
+    <p>游戏攻略知识库 · Powered by RAG + MiMo AI</p>
+    <p class="mt-1">FastAPI + Qdrant + FastEmbed</p>
+  </footer>
+</body>
+</html>
